@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Long-Sleeve Retail & AI Forecasting | MSU Project</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Prompt & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        sand: {
+                            50: '#FAF8F5',
+                            100: '#F3EFEA',
+                            200: '#E5DDD3',
+                            300: '#D1C3B2',
+                            800: '#4A3F35',
+                            900: '#2C251F',
+                        },
+                        terracotta: {
+                            500: '#C86D51',
+                            600: '#B0573C',
+                        },
+                        sage: {
+                            600: '#587265',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #2C251F;
+        }
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #C86D51;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 2px 6px rgba(200, 109, 81, 0.4);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #E5DDD3;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta-500 selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-sand-50/90 backdrop-blur-md border-b border-sand-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-terracotta-500 flex items-center justify-center text-white font-bold shadow-sm">
+                        LS
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight text-sand-900">LongSleeve<span class="text-terracotta-500">.AI</span></span>
+                        <span class="hidden sm:inline-block text-xs bg-sand-200 text-sand-800 px-2 py-0.5 rounded-full ml-2">MSU Digital Business</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-sand-800">
+                    <a href="#overview" class="hover:text-terracotta-500 transition">ภาพรวมโปรเจกต์</a>
+                    <a href="#simulator" class="hover:text-terracotta-500 transition">AI Simulator</a>
+                    <a href="#canvas" class="hover:text-terracotta-500 transition">ML Canvas</a>
+                    <a href="#roadmap" class="hover:text-terracotta-500 transition">แผนเริ่มจากศูนย์</a>
+                </div>
+                <a href="#contact" class="bg-sand-900 hover:bg-terracotta-600 text-white text-sm font-medium px-4 py-2 rounded-full transition shadow-sm">
+                    ติดต่อทีมพัฒนา
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="overview" class="pt-14 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand-100 border border-sand-200 text-xs font-medium text-sand-800">
+                    <span class="w-2 h-2 rounded-full bg-terracotta-500 animate-pulse"></span>
+                    โปรเจกต์บูรณาการ IT & ธุรกิจดิจิทัล • มหาวิทยาลัยมหาสารคาม (MSU)
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-sand-900 leading-tight">
+                    Smart Long-Sleeve Retail <br>
+                    <span class="text-terracotta-500">& AI Demand Forecasting</span>
+                </h1>
+                <p class="text-base sm:text-lg text-sand-800/80 leading-relaxed font-light">
+                    ระบบวางแผนสต็อกและวิเคราะห์พฤติกรรมการตัดสินใจซื้อสำหรับ<strong>ธุรกิจเสื้อแขนยาว</strong> เปลี่ยนข้อมูลสภาพอากาศ เทรนด์แฟชั่น และโปรโมชัน ให้กลายเป็นคำแนะนำที่แม่นยำ ลดปัญหาของค้างสต็อกแม้เริ่มต้นจากศูนย์
+                </p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <a href="#simulator" class="bg-terracotta-500 hover:bg-terracotta-600 text-white font-medium px-6 py-3 rounded-xl shadow-md shadow-terracotta-500/20 transition flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        ทดลองเล่น AI Simulator
+                    </a>
+                    <a href="#canvas" class="bg-white hover:bg-sand-100 text-sand-900 border border-sand-200 font-medium px-6 py-3 rounded-xl transition">
+                        ดูโครงสร้าง ML Canvas
+                    </a>
+                </div>
+            </div>
+
+            <!-- Key Metrics Card -->
+            <div class="lg:col-span-5">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sand-200 shadow-xl shadow-sand-900/5 space-y-6">
+                    <div class="flex items-center justify-between border-b border-sand-100 pb-4">
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-sand-800/60 font-semibold">เป้าหมายหลักของระบบ</p>
+                            <h3 class="font-bold text-lg text-sand-900">2 โจทย์สำคัญทางธุรกิจ</h3>
+                        </div>
+                        <span class="px-3 py-1 bg-sage-600/10 text-sage-600 text-xs font-semibold rounded-lg">Cold-Start Ready</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-sand-50 border border-sand-100">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-terracotta-500/10 text-terracotta-500 flex items-center justify-center shrink-0 mt-0.5 font-bold">1</div>
+                                <div>
+                                    <h4 class="font-semibold text-sand-900 text-sm">ทำนายยอดขายล่วงหน้า (Demand Forecasting)</h4>
+                                    <p class="text-xs text-sand-800/75 mt-1 leading-relaxed">คำนวณจำนวนเสื้อที่ควรสั่งผลิต/สต็อก แยกตามกลุ่มลูกค้า (สายกันหนาว vs สายกันแดด/ทำงาน)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-sand-50 border border-sand-100">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-sage-600/10 text-sage-600 flex items-center justify-center shrink-0 mt-0.5 font-bold">2</div>
+                                <div>
+                                    <h4 class="font-semibold text-sand-900 text-sm">วิเคราะห์เหตุผลที่ลูกค้าซื้อ (Purchase Drivers)</h4>
+                                    <p class="text-xs text-sand-800/75 mt-1 leading-relaxed">ค้นหาว่าปัจจัยใดกระตุ้นยอดขายได้จริง เช่น อุณหภูมิที่ลดลง คูปองส่งฟรี หรือเนื้อผ้า UV</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 pt-2 text-center border-t border-sand-100">
+                        <div>
+                            <p class="text-xl font-bold text-terracotta-500">-35%</p>
+                            <p class="text-[11px] text-sand-800/70">ลดของค้างสต็อก</p>
+                        </div>
+                        <div>
+                            <p class="text-xl font-bold text-sand-900">+22%</p>
+                            <p class="text-[11px] text-sand-800/70">โอกาสปิดการขาย</p>
+                        </div>
+                        <div>
+                            <p class="text-xl font-bold text-sage-600">90 วัน</p>
+                            <p class="text-[11px] text-sand-800/70">แผนปั้นข้อมูลจาก 0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Interactive Simulator Section -->
+    <section id="simulator" class="py-16 bg-sand-100/70 border-y border-sand-200 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold tracking-wider uppercase text-terracotta-500">Interactive AI Dashboard</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-sand-900 mt-1">จำลองการทำนายยอดขายและปัจจัยตัดสินใจซื้อ</h2>
+                <p class="text-sm text-sand-800/80 mt-2">ลองปรับเปลี่ยนสภาพอากาศ ประเภทสินค้า และโปรโมชัน เพื่อดูว่าโมเดล AI คาดการณ์ยอดขายรายสัปดาห์และวิเคราะห์แรงจูงใจลูกค้าอย่างไร</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Controls Panel -->
+                <div class="lg:col-span-5 bg-white p-6 rounded-3xl border border-sand-200 shadow-sm space-y-6">
+                    <h3 class="font-bold text-base text-sand-900 border-b border-sand-100 pb-3">ตัวแปรนำเข้า (Input Features)</h3>
+
+                    <!-- Product Category -->
+                    <div>
+                        <label class="block text-xs font-semibold text-sand-800 mb-2">1. ประเภทเสื้อแขนยาว</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="setCategory('winter')" id="btn-winter" class="cat-btn active py-2.5 px-3 rounded-xl text-xs font-medium border border-terracotta-500 bg-terracotta-500 text-white transition">
+                                ไหมพรม / กันหนาว
+                            </button>
+                            <button type="button" onclick="setCategory('uv')" id="btn-uv" class="cat-btn py-2.5 px-3 rounded-xl text-xs font-medium border border-sand-200 bg-sand-50 text-sand-800 hover:bg-sand-100 transition">
+                                เสื้อคลุมกันแดด (UV) / เชิ้ต
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Temperature Slider -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="tempRange" class="text-xs font-semibold text-sand-800">2. อุณหภูมิเฉลี่ยคาดการณ์ (°C)</label>
+                            <span id="tempValue" class="text-sm font-bold text-terracotta-500 bg-terracotta-500/10 px-2.5 py-0.5 rounded-lg">22°C</span>
+                        </div>
+                        <input type="range" id="tempRange" min="14" max="38" value="22" class="w-full" oninput="updateSimulation()">
+                        <div class="flex justify-between text-[11px] text-sand-800/60 mt-1">
+                            <span>14°C (หนาวจัด)</span>
+                            <span>26°C (เย็นสบาย)</span>
+                            <span>38°C (ร้อนแดดจัด)</span>
+                        </div>
+                    </div>
+
+                    <!-- Promotion Select -->
+                    <div>
+                        <label for="promoSelect" class="block text-xs font-semibold text-sand-800 mb-2">3. แคมเปญโปรโมชัน</label>
+                        <select id="promoSelect" onchange="updateSimulation()" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3.5 py-2.5 text-sm text-sand-900 focus:outline-none focus:border-terracotta-500">
+                            <option value="none">ราคาปกติ (ไม่มีโปรโมชัน)</option>
+                            <option value="freeship" selected>คูปองส่งฟรีทั่วประเทศ (Free Shipping)</option>
+                            <option value="bundle">ซื้อ 2 ตัว ลดทันที 15% (Bundle Deal)</option>
+                            <option value="flash">Flash Sale ลด 25% + รีวิวอินฟลูฯ</option>
+                        </select>
+                    </div>
+
+                    <!-- AI Recommendation Box -->
+                    <div class="p-4 rounded-2xl bg-sand-900 text-sand-50 space-y-1.5">
+                        <div class="flex items-center gap-2 text-terracotta-500 text-xs font-semibold">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"></path></svg>
+                            คำแนะนำการตัดสินใจ (AI Decision)
+                        </div>
+                        <p id="aiAdviceText" class="text-xs leading-relaxed text-sand-100">
+                            อุณหภูมิลดลงแตะ 22°C ร่วมกับโปรส่งฟรี กระตุ้นกลุ่มเสื้อกันหนาวได้ดีมาก แนะนำเพิ่มสต็อกสีเอิร์ธโทน 40% และยิงแอดช่วง 19:00-22:00 น.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Charts Panel -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Top Summary Cards -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <div class="bg-white p-4 rounded-2xl border border-sand-200">
+                            <p class="text-xs text-sand-800/70">ยอดขายคาดการณ์/สัปดาห์</p>
+                            <p class="text-2xl font-bold text-sand-900 mt-1"><span id="predUnits">340</span> <span class="text-xs font-normal text-sand-800">ตัว</span></p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-sand-200">
+                            <p class="text-xs text-sand-800/70">โอกาสตัดสินใจซื้อ (Conv.)</p>
+                            <p class="text-2xl font-bold text-terracotta-500 mt-1"><span id="predConv">4.8</span>%</p>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1 bg-white p-4 rounded-2xl border border-sand-200">
+                            <p class="text-xs text-sand-800/70">ปัจจัยหลักอันดับ 1</p>
+                            <p id="topDriver" class="text-sm font-bold text-sage-600 mt-2">อุณหภูมิอากาศเย็น</p>
+                        </div>
+                    </div>
+
+                    <!-- Forecast Line Chart -->
+                    <div class="bg-white p-5 rounded-3xl border border-sand-200 shadow-sm">
+                        <h4 class="text-xs font-bold text-sand-900 mb-3">แนวโน้มยอดขาย 6 สัปดาห์ข้างหน้า (Forecast vs Baseline)</h4>
+                        <div class="h-52">
+                            <canvas id="forecastChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Feature Importance Bar Chart -->
+                    <div class="bg-white p-5 rounded-3xl border border-sand-200 shadow-sm">
+                        <h4 class="text-xs font-bold text-sand-900 mb-3">น้ำหนักเหตุผลที่ทำให้ลูกค้าตัดสินใจซื้อ (Feature Importance %)</h4>
+                        <div class="h-44">
+                            <canvas id="driversChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Machine Learning Canvas Section -->
+    <section id="canvas" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="mb-12">
+            <span class="text-xs font-bold tracking-wider uppercase text-terracotta-500">System Architecture</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-sand-900 mt-1">Machine Learning Canvas ฉบับย่อ</h2>
+            <p class="text-sm text-sand-800/80 mt-2">กรอบการออกแบบระบบ AI ที่เชื่อมโยงเป้าหมายทางธุรกิจเข้ากับการทำงานด้านวิศวกรรมข้อมูล</p>
+        </div>
+
+        <!-- Value Proposition Banner -->
+        <div class="bg-sand-900 text-white rounded-3xl p-6 sm:p-8 mb-6 shadow-lg">
+            <span class="text-xs uppercase tracking-widest text-terracotta-500 font-semibold">1. Value Proposition (แกนกลางคุณค่า)</span>
+            <p class="text-base sm:text-lg font-medium mt-2 leading-relaxed">
+                "ช่วยให้ร้านค้าเสื้อแขนยาววางแผนสต็อกได้แม่นยำตามสภาพอากาศและฤดูกาล ลดต้นทุนของค้างสต็อก พร้อมค้นพบปัจจัยที่กระตุ้นให้ลูกค้าตัดสินใจซื้อได้มากขึ้นอย่างเป็นระบบ"
+            </p>
+        </div>
+
+        <!-- 3 Columns Grid -->
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Predict -->
+            <div class="bg-white rounded-3xl p-6 border border-sand-200 space-y-4">
+                <div class="flex items-center gap-2 text-terracotta-500 font-bold text-sm">
+                    <span class="w-6 h-6 rounded-full bg-terracotta-500/10 flex items-center justify-center text-xs">2</span>
+                    ฝั่งการใช้งานจริง (Prediction)
+                </div>
+                <div class="space-y-3 text-xs text-sand-800">
+                    <div class="p-3 bg-sand-50 rounded-xl">
+                        <strong class="text-sand-900 block mb-1">ML Task (โจทย์โมเดล):</strong>
+                        Regression ทำนายยอดขายรายสัปดาห์ และ Classification + SHAP วิเคราะห์ปัจจัยการซื้อ
+                    </div>
+                    <div class="p-3 bg-sand-50 rounded-xl">
+                        <strong class="text-sand-900 block mb-1">Decisions (การตัดสินใจ):</strong>
+                        กำหนดจำนวนสั่งผลิต/เติมสต็อก และเลือกยิงแอดหรือแจกคูปองให้ตรงจังหวะอากาศเปลี่ยน
+                    </div>
+                    <div class="p-3 bg-sand-50 rounded-xl">
+                        <strong class="text-sand-900 block mb-1">Making Predictions:</strong>
+                        ประมวลผลแบบ Batch ทุกสัปดาห์เพื่อวางแผนสต็อกและแคมเปญ
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learn -->
+            <div class="bg-white rounded-3xl p-6 border border-sand-200 space-y-4">
+                <div class="flex items-center gap-2 text-sage-600 font-bold text-sm">
+                    <span class="w-6 h-6 rounded-full bg-sage-600/10 flex items-center justify-center text-xs">3</span>
+                    ฝั่งข้อมูลและการเรียนรู้ (Learning)
+                </div>
+                <div class="space-y-3 text-xs text-sand-800">
+                    <div class="p-3 bg-sand-50 rounded-xl">
+                        <strong class="text-sand-900 block mb-1">Data Sources:</strong>
+                        ข้อมูลพยากรณ์อากาศ, Google Trends, ยอดขาย POS/แพลตฟอร์มออนไลน์ และแบบสอบถามสั้น
+                    </div>
+                    <div class="p-3 bg-sand-50 rounded-xl">
+                        <strong class="text-sand-900 block mb-1">Features (ตัวแปรสำคัญ):</strong>
+                        อุณหภูมิเฉลี่ย, ประเภทผ้า (ไหมพรม/UV), สี, โปรโมชัน, รีวิวสินค้า และเทศกาล
+                    </div>
+                    <div class="p-3 bg-sand-50 rounded-xl">
+                        <strong class="text-sand-900 block mb-1">Building Models:</strong>
+                        ใช้ Random Forest / XGBoost ที่อธิบายเหตุผลได้ง่าย และ Retrain ทุกเดือน
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evaluate -->
+            <div class="bg-white rounded-3xl p-6 border border-sand-200 space-y-4">
+                <div class="flex items-center gap-2 text-sand-900 font-bold text-sm">
+                    <span class="w-6 h-6 rounded-full bg-sand-200 flex items-center justify-center text-xs">4</span>
+                    การวัดผลสำเร็จ (Evaluation)
+                </div>
+                <div class="space-y-3 text-xs text-sand-800">
+                    <div class="p-3 bg-sand-50 rounded-xl">
+                        <strong class="text-sand-900 block mb-1">Offline Evaluation (ก่อนใช้งาน):</strong>
+                        ค่าความคลาดเคลื่อนการทำนายยอดขาย (MAPE &lt; 15%) และความแม่นยำพฤติกรรม (F1-Score)
+                    </div>
+                    <div class="p-3 bg-sand-50 rounded-xl">
+                        <strong class="text-sand-900 block mb-1">Live Evaluation (ผลลัพธ์ธุรกิจ):</strong>
+                        อัตราการสั่งซื้อ (Conversion Rate) เพิ่มขึ้น, ของค้างสต็อก (Dead Stock) ลดลง และกำไรสุทธิต่อรอบสูงขึ้น
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cold Start Roadmap Section -->
+    <section id="roadmap" class="py-16 bg-sand-100/70 border-t border-sand-200 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-10">
+                <span class="text-xs font-bold tracking-wider uppercase text-terracotta-500">Zero-to-One Strategy</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-sand-900 mt-1">แผนเก็บข้อมูลระยะเริ่มต้น (Cold Start Roadmap)</h2>
+                <p class="text-sm text-sand-800/80 mt-2">แนวทางแก้ปัญหาเมื่อธุรกิจเริ่มต้นจาก "ยังไม่มีข้อมูลเลย" ให้พร้อมใช้งาน AI ภายใน 3 เดือน</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-3xl border border-sand-200 relative overflow-hidden">
+                    <span class="text-4xl font-bold text-sand-100 absolute top-4 right-5">01</span>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-terracotta-500/10 text-terracotta-500 text-xs font-semibold mb-3">เดือนที่ 1: External Data</span>
+                    <h3 class="font-bold text-base text-sand-900 mb-2">ใช้ข้อมูลภายนอกนำทาง</h3>
+                    <p class="text-xs text-sand-800/80 leading-relaxed">
+                        ดึงข้อมูลพยากรณ์อากาศและคำค้นหาบน Google Trends มาตั้งกฎพื้นฐาน (Rule-based) พร้อมเริ่มบันทึกทุกออเดอร์ลงฐานข้อมูลอย่างเป็นระบบ
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-sand-200 relative overflow-hidden">
+                    <span class="text-4xl font-bold text-sand-100 absolute top-4 right-5">02</span>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-sage-600/10 text-sage-600 text-xs font-semibold mb-3">เดือนที่ 2: Active Tracking</span>
+                    <h3 class="font-bold text-base text-sand-900 mb-2">เก็บเหตุผลและทำ A/B Testing</h3>
+                    <p class="text-xs text-sand-800/80 leading-relaxed">
+                        ทดลองปล่อยโปรโมชันต่างรูปแบบ (ส่งฟรี vs ลดราคา) และแนบโพลสั้นๆ หลังการขายเพื่อเก็บข้อมูลว่าลูกค้าซื้อไปใส่กันหนาวหรือกันแดด
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-sand-200 relative overflow-hidden">
+                    <span class="text-4xl font-bold text-sand-100 absolute top-4 right-5">03</span>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-sand-900 text-white text-xs font-semibold mb-3">เดือนที่ 3+: AI Deployment</span>
+                    <h3 class="font-bold text-base text-sand-900 mb-2">ฝึกโมเดลและใช้งานจริง</h3>
+                    <p class="text-xs text-sand-800/80 leading-relaxed">
+                        นำข้อมูลจริงที่สะสมครบ 90 วันมาเทรนโมเดล Machine Learning ตัวแรก เพื่อทำนายยอดสั่งซื้อและปรับปรุงความแม่นยำอัตโนมัติในทุกเดือน
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer Section -->
+    <footer id="contact" class="bg-sand-900 text-sand-100 py-14 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+            <div class="space-y-2">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-terracotta-500 flex items-center justify-center text-white font-bold text-sm">LS</div>
+                    <span class="font-bold text-lg text-white">Smart Long-Sleeve Retail & AI</span>
+                </div>
+                <p class="text-sm text-sand-300 max-w-md">
+                    โปรเจกต์การประยุกต์ใช้ Machine Learning เพื่อธุรกิจค้าปลีกสมัยใหม่ <br>
+                    ร่วมพัฒนาโดยนิสิตสาขาเทคโนโลยีสารสนเทศ / ธุรกิจดิจิทัล มหาวิทยาลัยมหาสารคาม (MSU)
+                </p>
+            </div>
+
+            <div class="bg-sand-800/60 border border-sand-800 rounded-2xl p-5 space-y-2 text-xs w-full md:w-auto">
+                <p class="font-semibold text-white text-sm">ช่องทางติดต่อทีมพัฒนา (MSU)</p>
+                <p class="text-sand-300">คณะวิทยาการสารสนเทศ มหาวิทยาลัยมหาสารคาม</p>
+                <p class="text-sand-300">อีเมล: <a href="mailto:student.it@msu.ac.th" class="text-terracotta-500 hover:underline">student.it@msu.ac.th</a></p>
+                <p class="text-sand-300">สถานที่: ต.ขามเรียง อ.กันทรวิชัย จ.มหาสารคาม 44150</p>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-10 pt-6 border-t border-sand-800 text-center sm:text-left text-xs text-sand-300/60 flex flex-col sm:flex-row justify-between gap-2">
+            <span>© 2026 Smart Long-Sleeve AI Project — Mahasarakham University.</span>
+            <span>Built with Tailwind CSS & Chart.js</span>
+        </div>
+    </footer>
+
+    <!-- Interactive Chart & Simulation Logic -->
+    <script>
+        let currentCategory = 'winter';
+        let forecastChart, driversChart;
+
+        function initCharts() {
+            const ctxForecast = document.getElementById('forecastChart').getContext('2d');
+            forecastChart = new Chart(ctxForecast, {
+                type: 'line',
+                data: {
+                    labels: ['สัปดาห์ที่ 1', 'สัปดาห์ที่ 2', 'สัปดาห์ที่ 3', 'สัปดาห์ที่ 4', 'สัปดาห์ที่ 5', 'สัปดาห์ที่ 6'],
+                    datasets: [
+                        {
+                            label: 'ยอดขายคาดการณ์จาก AI (ตัว)',
+                            data: [310, 340, 390, 420, 380, 350],
+                            borderColor: '#C86D51',
+                            backgroundColor: 'rgba(200, 109, 81, 0.12)',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            fill: true,
+                            pointBackgroundColor: '#C86D51'
+                        },
+                        {
+                            label: 'ยอดขายเฉลี่ยปกติ (Baseline)',
+                            data: [220, 225, 230, 220, 215, 225],
+                            borderColor: '#A89B8C',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            tension: 0.4,
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { font: { family: 'Prompt', size: 11 } } }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#F3EFEA' }, ticks: { font: { family: 'Prompt', size: 10 } } },
+                        x: { grid: { display: false }, ticks: { font: { family: 'Prompt', size: 10 } } }
+                    }
+                }
+            });
+
+            const ctxDrivers = document.getElementById('driversChart').getContext('2d');
+            driversChart = new Chart(ctxDrivers, {
+                type: 'bar',
+                data: {
+                    labels: ['สภาพอากาศ/อุณหภูมิ', 'โปรโมชัน & ส่งฟรี', 'สีและดีไซน์สินค้า', 'รีวิวจากผู้ซื้อจริง'],
+                    datasets: [{
+                        label: 'น้ำหนักผลต่อการตัดสินใจ (%)',
+                        data: [42, 28, 18, 12],
+                        backgroundColor: ['#C86D51', '#587265', '#D1C3B2', '#4A3F35'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { max: 60, grid: { color: '#F3EFEA' }, ticks: { font: { family: 'Prompt', size: 10 } } },
+                        y: { grid: { display: false }, ticks: { font: { family: 'Prompt', size: 11 } } }
+                    }
+                }
+            });
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            const btnWinter = document.getElementById('btn-winter');
+            const btnUv = document.getElementById('btn-uv');
+
+            if (cat === 'winter') {
+                btnWinter.className = 'cat-btn active py-2.5 px-3 rounded-xl text-xs font-medium border border-terracotta-500 bg-terracotta-500 text-white transition';
+                btnUv.className = 'cat-btn py-2.5 px-3 rounded-xl text-xs font-medium border border-sand-200 bg-sand-50 text-sand-800 hover:bg-sand-100 transition';
+            } else {
+                btnUv.className = 'cat-btn active py-2.5 px-3 rounded-xl text-xs font-medium border border-terracotta-500 bg-terracotta-500 text-white transition';
+                btnWinter.className = 'cat-btn py-2.5 px-3 rounded-xl text-xs font-medium border border-sand-200 bg-sand-50 text-sand-800 hover:bg-sand-100 transition';
+            }
+            updateSimulation();
+        }
+
+        function updateSimulation() {
+            const temp = parseInt(document.getElementById('tempRange').value);
+            const promo = document.getElementById('promoSelect').value;
+            document.getElementById('tempValue').innerText = temp + '°C';
+
+            let baseSales = 200;
+            let weatherImpact = 0;
+            let promoImpact = 0;
+            let drivers = [35, 25, 25, 15];
+            let advice = '';
+            let topDriverText = '';
+
+            // Calculate weather impact based on product category
+            if (currentCategory === 'winter') {
+                weatherImpact = Math.max(0, (30 - temp) * 14);
+                if (temp <= 23) {
+                    drivers = [46, 24, 18, 12];
+                    topDriverText = 'อุณหภูมิอากาศเย็น';
+                } else {
+                    drivers = [15, 38, 27, 20];
+                    topDriverText = 'โปรโมชันกระตุ้นยอด';
+                }
+            } else {
+                // UV / Work shirts sell well in hot weather or steady year-round
+                weatherImpact = temp >= 30 ? (temp - 25) * 11 : 65;
+                if (temp >= 31) {
+                    drivers = [40, 26, 20, 14];
+                    topDriverText = 'แดดแรง/กันรังสี UV';
+                } else {
+                    drivers = [20, 35, 27, 18];
+                    topDriverText = 'ความคุ้มค่า/ใส่ทำงาน';
+                }
+            }
+
+            // Promotion multiplier
+            if (promo === 'freeship') promoImpact = 55;
+            else if (promo === 'bundle') promoImpact = 85;
+            else if (promo === 'flash') promoImpact = 120;
+
+            const totalPred = Math.round(baseSales + weatherImpact + promoImpact);
+            const convRate = (2.4 + (weatherImpact + promoImpact) / 110).toFixed(1);
+
+            // Dynamic Advice
+            if (currentCategory === 'winter' && temp <= 22) {
+                advice = `อุณหภูมิลดลงแตะ ${temp}°C กระตุ้นกลุ่มเสื้อกันหนาวได้สูงมาก แนะนำเพิ่มสต็อกสีเอิร์ธโทน 40% และเน้นยิงแอดช่วงค่ำ`;
+            } else if (currentCategory === 'winter' && temp > 27) {
+                advice = `อากาศค่อนข้างร้อน (${temp}°C) เสื้อกันหนาวอาจชะลอตัว แนะนำใช้โปรโมชัน "${document.getElementById('promoSelect').selectedOptions[0].text}" เพื่อระบายสต็อก`;
+            } else if (currentCategory === 'uv' && temp >= 32) {
+                advice = `สภาพอากาศแดดจัด (${temp}°C) เหมาะสำหรับทำคอนเทนต์เน้นคุณสมบัติผ้ากันแดด UV และระบายอากาศได้ดี`;
+            } else {
+                advice = `สภาวะตลาดสมดุล แนะนำเน้นจุดขายเรื่องเนื้อผ้าใส่สบายแมตช์ได้หลายลุค ควบคู่กับโปรโมชันเพื่อเพิ่มยอดซื้อต่อบิล`;
+            }
+
+            // Update DOM
+            document.getElementById('predUnits').innerText = totalPred;
+            document.getElementById('predConv').innerText = convRate;
+            document.getElementById('topDriver').innerText = topDriverText;
+            document.getElementById('aiAdviceText').innerText = advice;
+
+            // Update Charts
+            const trend = [
+                Math.round(totalPred * 0.92),
+                totalPred,
+                Math.round(totalPred * 1.12),
+                Math.round(totalPred * 1.18),
+                Math.round(totalPred * 1.05),
+                Math.round(totalPred * 0.98)
+            ];
+            forecastChart.data.datasets[0].data = trend;
+            forecastChart.update();
+
+            driversChart.data.datasets[0].data = drivers;
+            driversChart.update();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            updateSimulation();
+        });
+    </script>
+</body>
+</html>
